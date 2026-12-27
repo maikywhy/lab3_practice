@@ -46,7 +46,7 @@ const config: ZudokuConfig = {
       label: "About",
     },
   ],
-  redirects: [{ from: "/", to: "/introduction" }],
+  redirects: [{ from: "/", to: "/installation" }],
   apis: [
     {
       type: "file",
