@@ -1,0 +1,37 @@
+---
+title: Installation
+---
+
+The CRM SDK, with OpenAPI and Zudoku documentation.
+
+## Requirements
+- **Node.js** version 20+ 
+- **npm**
+- **Git**
+
+## Download OpenAPI and SDK
+
+Clone repository:
+
+```bash
+git clone https://github.com/maikywhy/lab3_practice
+````
+
+## Install dependencies:
+
+```bash
+cd sdk/typescript-axios
+npm install
+npm run build
+````
+
+3. New generation of SDK (if needed)
+
+```bash
+npx @openapitools/openapi-generator-cli generate -i ./openapi.yaml -g typescript-axios -o ./sdk/typescript-axios
+````
+4. Start documentation Zudoku
+```bash
+npm run dev
+````
+After start documentation will be avaliable at the link in the terminal.

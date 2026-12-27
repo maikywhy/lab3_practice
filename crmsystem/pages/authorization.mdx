@@ -1,0 +1,49 @@
+---
+title: Authorization
+---
+
+All endpoints **CRM REST API** (`/clients` та `/invoices`)**`bearerAuth`** (JWT), in `openapi.yaml`:
+
+```yaml
+security:
+  - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+````
+Add the access token to the Authorization HTTP header for every request:
+
+```HTTP
+Authorization: Bearer <YOUR_JWT_TOKEN>
+````
+Example with curl:
+
+```bash
+curl -X GET "[https://api.crm-example.local/v1/clients?page=1&limit=20](https://api.crm-example.local/v1/clients?page=1&limit=20)" -H "Authorization: Bearer <YOUR_JWT_TOKEN>" -H "Accept: application/json"
+````
+Usage of token with TypeScript SDK (Axios)
+```TypeScript
+import { Configuration, ClientsApi, InvoicesApi } from "./sdk/typescript-axios";
+
+const config = new Configuration({
+  basePath: "[https://api.crm-example.local/v1](https://api.crm-example.local/v1)",
+  accessToken: process.env.CRM_API_TOKEN,
+});
+
+const clientsApi = new ClientsApi(config);
+const invoicesApi = new InvoicesApi(config);
+
+async function run() {
+  const clients = await clientsApi.clientsGet(1, 20);
+  console.log("Clients:", clients.data);
+
+  const invoices = await invoicesApi.invoicesGet(1, 20);
+  console.log("Invoices:", invoices.data);
+}
+
+run();
+````
