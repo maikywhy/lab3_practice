@@ -36,6 +36,27 @@ jobs:
       - name: Build Zudoku
         run: npm run build
 
+      - name: Fix GitHub Pages base paths and root redirect
+        run: |
+          BASE="/lab3_practice"
+          find dist -name "*.html" -exec sed -i \
+            -e "s|href=\"/assets/|href=\"${BASE}/assets/|g" \
+            -e "s|src=\"/assets/|src=\"${BASE}/assets/|g" \
+            -e "s|href=\"/logo-|href=\"${BASE}/logo-|g" \
+            -e "s|src=\"/logo-|src=\"${BASE}/logo-|g" \
+            {} +
+
+          cat << 'EOF' > dist/index.html
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <meta http-equiv="refresh" content="0;url=/lab3_practice/installation" />
+              <script>window.location.replace("/lab3_practice/installation");</script>
+            </head>
+          </html>
+          EOF
+
       - name: Check build output
         run: ls -la dist && echo "--- index.html ---" && cat dist/index.html
 
